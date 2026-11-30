@@ -108,6 +108,22 @@
   .lt { display: block; font: 400 19px/1.3 var(--serif); transition: color .15s; }
   .ld { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
 
+  .hw, .timeline { padding: 112px 0; border-top: 1px solid var(--line); scroll-margin-top: 40px; }
+  .hw h2, .timeline h2 { margin-bottom: 12px; }
+  .hw .intro, .timeline .intro { color: var(--muted); max-width: 36em; margin: 0 0 48px; }
+  .hw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .hw-card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+  .hw-k { font: 400 12px/1.4 var(--mono); color: var(--accent); margin: 0 0 14px; }
+  .hw-card h3 { font: 400 28px/1.15 var(--serif); margin: 0 0 12px; }
+  .hw-card p { margin: 0; font-size: 16px; }
+  .hw-card .hw-use { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .hw-use a { color: var(--accent); text-decoration: none; }
+  .tl-row { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .tl-year { font: 400 34px/1 var(--serif); margin: 0; color: var(--ink); }
+  .tl-row ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; }
+  .tl-row li { break-inside: avoid; padding: 4px 0 4px 16px; position: relative; font-size: 16px; }
+  .tl-row li::before { content: ""; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
   footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13px; color: var(--faint); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; }
 
@@ -117,6 +133,10 @@
     .p-head { grid-template-columns: 1fr; gap: 4px; }
     .p-head .n { line-height: 1; }
     .groups { grid-template-columns: 1fr; gap: 32px; }
+    .hw-grid { grid-template-columns: 1fr; }
+    .tl-row { grid-template-columns: 1fr; gap: 10px; }
+    .tl-row ul { columns: 1; }
+    .hw, .timeline { padding: 72px 0; }
     .flow.flow-row ol { grid-template-columns: 1fr 1fr; }
     .index a { grid-template-columns: 40px 1fr; }
     .index .d { display: none; }
@@ -134,7 +154,9 @@
     <nav>
       <span class="nav-links">
         <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="#hardware">Hardware</a>
         <a href="#laboratorio"><span lang="es">Laboratorio</span><span lang="en">Lab</span></a>
+        <a href="#trayectoria"><span lang="es">Trayectoria</span><span lang="en">Timeline</span></a>
       </span>
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" data-set="es" aria-pressed="true">ES</button>
@@ -439,6 +461,42 @@
     </div>
   </section>
 
+  <section class="hw" id="hardware">
+    <div class="wrap">
+      <h2><span lang="es">Hardware propio</span><span lang="en">Custom hardware</span></h2>
+      <p class="intro">
+        <span lang="es">Sensores e instrumentos diseñados, soldados, impresos y programados en casa. Son la base física de los proyectos de arriba.</span>
+        <span lang="en">Sensors and instruments designed, soldered, 3D-printed and programmed in-house. They are the physical layer under the projects above.</span>
+      </p>
+      <div class="hw-grid">
+        <article class="hw-card">
+          <p class="hw-k">ESP32 · ADS1256 · MQTT</p>
+          <h3><span lang="es">Placa de fuerza</span><span lang="en">Force plate</span></h3>
+          <p><span lang="es">Plataforma de tres canales (izquierda, derecha y centro) con firmware propio: calibración fija del convertidor, tara en las mismas condiciones del flujo de datos y calibración guardada en el equipo.</span><span lang="en">A three-channel platform (left, right and center) with custom firmware: fixed converter calibration, taring under the same conditions as streaming, and calibration stored on the device.</span></p>
+          <p class="hw-use"><span lang="es">Alimenta los laboratorios de sentadilla, saltos e isométricos de ATLAS.</span><span lang="en">Feeds ATLAS's squat, jump and isometric labs.</span></p>
+        </article>
+        <article class="hw-card">
+          <p class="hw-k">ESP32-C6 · BNO08x · BLE · 200 Hz</p>
+          <h3>Wearable IMU</h3>
+          <p><span lang="es">Sensor vestible con case paramétrico impreso en 3D. Validado contra el encoder de ATLAS: r = 0.98 en velocidad pico.</span><span lang="en">A wearable sensor in a 3D-printed parametric case. Validated against the ATLAS encoder: r = 0.98 on peak velocity.</span></p>
+          <p class="hw-use"><a href="#imu"><span lang="es">Ver el caso</span><span lang="en">See the case</span> ↑</a></p>
+        </article>
+        <article class="hw-card">
+          <p class="hw-k">ESP32 · <span lang="es">malla</span><span lang="en">mesh</span> · GPS · LiDAR</p>
+          <h3>SpeedGate</h3>
+          <p><span lang="es">Sistema de cronometraje de precisión para carreras: puertas con ESP32 conectadas en malla, hora de GPS y detección de paso con LiDAR.</span><span lang="en">A precision race-timing system: ESP32 gates connected in a mesh, GPS time and LiDAR crossing detection.</span></p>
+          <p class="hw-use"><span lang="es">Versión 12, con enlace de largo alcance LoRa en desarrollo.</span><span lang="en">Version 12, with a long-range LoRa link in development.</span></p>
+        </article>
+        <article class="hw-card">
+          <p class="hw-k">ESP32-S3 · <span lang="es">freno magnético</span><span lang="en">magnetic brake</span> · BLE</p>
+          <h3><span lang="es">Consola de elíptica</span><span lang="en">Elliptical console</span></h3>
+          <p><span lang="es">Una elíptica NordicTrack rescatada, con cerebro nuevo: la tarjeta original se descartó y un ESP32-S3 controla la resistencia magnética, lee la cadencia y la publica por Bluetooth. Las piezas rotas se rediseñaron e imprimieron.</span><span lang="en">A rescued NordicTrack elliptical with a new brain: the original board was discarded and an ESP32-S3 drives the magnetic resistance, reads cadence and publishes it over Bluetooth. Broken parts were redesigned and 3D-printed.</span></p>
+          <p class="hw-use"><span lang="es">En construcción, noviembre de 2026.</span><span lang="en">Under construction, November 2026.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="lab" id="laboratorio">
     <div class="wrap">
       <h2><span lang="es">Laboratorio</span><span lang="en">Lab</span></h2>
@@ -455,7 +513,6 @@
           <a href="apps/mqtt/analizador.html"><span class="lt"><span lang="es">Perfil carga-velocidad</span><span lang="en">Load-velocity profile</span></span><span class="ld"><span lang="es">Relación entre la carga y la velocidad de la barra</span><span lang="en">How bar velocity changes with load</span></span></a>
           <a href="apps/mqtt/simulador.html"><span class="lt"><span lang="es">Simulador de sensor</span><span lang="en">Sensor simulator</span></span><span class="ld"><span lang="es">Publica datos de prueba por MQTT</span><span lang="en">Publishes test data over MQTT</span></span></a>
           <a href="apps/vbt/index.html"><span class="lt"><span lang="es">Análisis de movimiento</span><span lang="en">Movement analysis</span></span><span class="ld"><span lang="es">Métricas completas de un movimiento</span><span lang="en">Full metrics for a movement</span></span></a>
-          <div class="item"><span class="lt">SpeedGate</span><span class="ld"><span lang="es">Cronometraje de carreras con ESP32 en malla, GPS y LiDAR · hardware</span><span lang="en">Race timing with meshed ESP32 gates, GPS and LiDAR · hardware</span></span></div>
           <a href="apps/health/warmapp.html"><span class="lt">Calientapp</span><span class="ld"><span lang="es">Rutinas de calentamiento guiadas</span><span lang="en">Guided warm-up routines</span></span></a>
         </div>
         <div class="group">
@@ -484,6 +541,60 @@
           <div class="item"><span class="lt">MobilityAR</span><span class="ld"><span lang="es">Ejercicios de movilidad guiados en realidad aumentada</span><span lang="en">Guided mobility exercises in augmented reality</span></span></div>
           <a href="apps/oware/index.html"><span class="lt">Oware</span><span class="ld"><span lang="es">Juego de mesa africano</span><span lang="en">African board game</span></span></a>
           <a href="apps/games/zyllia.html"><span class="lt">Zyllia</span><span class="ld"><span lang="es">Aventura de texto</span><span lang="en">Text adventure</span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline" id="trayectoria">
+    <div class="wrap">
+      <h2><span lang="es">Trayectoria</span><span lang="en">Timeline</span></h2>
+      <p class="intro">
+        <span lang="es">Lo más destacado de cada año.</span>
+        <span lang="en">Highlights from each year.</span>
+      </p>
+      <div class="tl">
+        <div class="tl-row">
+          <p class="tl-year">2026</p>
+          <ul>
+            <li><span lang="es">ATLAS + Aria: laboratorio con sensores y coach de voz</span><span lang="en">ATLAS + Aria: sensor lab and voice coach</span></li><li><span lang="es">Rep72 llega a TestFlight</span><span lang="en">Rep72 reaches TestFlight</span></li><li><span lang="es">Wearable IMU validado contra encoder</span><span lang="en">Wearable IMU validated against an encoder</span></li><li><span lang="es">NeuroHz en beta pública</span><span lang="en">NeuroHz in public beta</span></li><li><span lang="es">MiPlan Pro en producción</span><span lang="en">MiPlan Pro in production</span></li><li><span lang="es">Firmware 2.2 de la placa de fuerza y consola de elíptica</span><span lang="en">Force plate firmware 2.2 and elliptical console</span></li><li><span lang="es">Petanca AR</span><span lang="en">Petanca AR</span></li>
+          </ul>
+        </div>
+        <div class="tl-row">
+          <p class="tl-year">2025</p>
+          <ul>
+            <li><span lang="es">Tablero VBT por MQTT, el antecedente de ATLAS</span><span lang="en">MQTT VBT dashboard, the precursor to ATLAS</span></li><li><span lang="es">MobilityAR: movilidad guiada en realidad aumentada</span><span lang="en">MobilityAR: guided mobility in augmented reality</span></li><li><span lang="es">InterBot: entrevistas de trabajo simuladas con IA</span><span lang="en">InterBot: AI-simulated job interviews</span></li><li><span lang="es">Calientapp y cheky.app</span><span lang="en">Calientapp and cheky.app</span></li>
+          </ul>
+        </div>
+        <div class="tl-row">
+          <p class="tl-year">2024</p>
+          <ul>
+            <li><span lang="es">Pic2Quote y Nacho Tips: visión con Gemini en Hugging Face</span><span lang="en">Pic2Quote and Nacho Tips: Gemini vision on Hugging Face</span></li><li><span lang="es">First 5K</span><span lang="en">First 5K</span></li>
+          </ul>
+        </div>
+        <div class="tl-row">
+          <p class="tl-year">2022</p>
+          <ul>
+            <li><span lang="es">Pacer Pro: segunda app de ritmo para Apple Watch, con complicación</span><span lang="en">Pacer Pro: a second Apple Watch pacing app, with a complication</span></li><li><span lang="es">Checadas con GPS y tags NFC</span><span lang="en">Check-ins with GPS and NFC tags</span></li>
+          </ul>
+        </div>
+        <div class="tl-row">
+          <p class="tl-year">2021</p>
+          <ul>
+            <li><span lang="es">Paced Run: estrategia de ritmo para correr, en Apple Watch</span><span lang="en">Paced Run: running pace strategy on Apple Watch</span></li><li><span lang="es">3D Fine Art: regalos virtuales en realidad aumentada</span><span lang="en">3D Fine Art: augmented-reality virtual gifts</span></li>
+          </ul>
+        </div>
+        <div class="tl-row">
+          <p class="tl-year">2020</p>
+          <ul>
+            <li><span lang="es">Primeros experimentos de realidad aumentada con Unity y three.js</span><span lang="en">First augmented-reality experiments with Unity and three.js</span></li>
+          </ul>
+        </div>
+        <div class="tl-row">
+          <p class="tl-year">2018</p>
+          <ul>
+            <li><span lang="es">Primeras apps: sotsag, gastos sin conexión, y Productos DVN, catálogo y pedidos</span><span lang="en">First apps: sotsag, offline expenses, and Productos DVN, catalog and orders</span></li>
+          </ul>
         </div>
       </div>
     </div>
