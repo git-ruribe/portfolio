@@ -79,6 +79,15 @@
   .links a { font-size: 15px; font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
   .links a:hover { color: var(--ink); }
 
+  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .phones img { border-radius: 14px; }
+  .flow.flow-row { margin-top: 24px; padding: 24px; }
+  .flow.flow-row ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .flow.flow-row li { padding: 44px 0 0 0; }
+  .flow.flow-row li::after { display: none; }
+  .flow.flow-row b { font-size: 18px; }
+  .group .item { padding: 14px 0; border-top: 1px solid var(--line); }
+  .points strong { font-weight: 500; }
   .flow { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 36px 32px; }
   .flow ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
   .flow li { position: relative; padding: 0 0 26px 52px; counter-increment: s; }
@@ -108,6 +117,7 @@
     .p-head { grid-template-columns: 1fr; gap: 4px; }
     .p-head .n { line-height: 1; }
     .groups { grid-template-columns: 1fr; gap: 32px; }
+    .flow.flow-row ol { grid-template-columns: 1fr 1fr; }
     .index a { grid-template-columns: 40px 1fr; }
     .index .d { display: none; }
     .hero { padding: 72px 0 64px; }
@@ -144,40 +154,104 @@
     </p>
 
     <ol class="index" id="proyectos">
-      <li><a href="#atlas"><span class="n">01</span><span class="t">ATLAS · M60 Gold</span><span class="d"><span lang="es">Laboratorio de entrenamiento con sensores</span><span lang="en">Sensor-driven training lab</span></span></a></li>
-      <li><a href="#aria"><span class="n">02</span><span class="t">Aria</span><span class="d"><span lang="es">Coach de voz que ve y recuerda</span><span lang="en">A voice coach that sees and remembers</span></span></a></li>
+      <li><a href="#rep72"><span class="n">01</span><span class="t">Rep72</span><span class="d"><span lang="es">El hábito de moverse cada 72 horas</span><span lang="en">The habit of moving every 72 hours</span></span></a></li>
+      <li><a href="#atlas"><span class="n">02</span><span class="t">ATLAS + Aria</span><span class="d"><span lang="es">Laboratorio con sensores y coach de voz</span><span lang="en">Sensor lab with a voice coach</span></span></a></li>
       <li><a href="#miplan"><span class="n">03</span><span class="t">MiPlan Pro</span><span class="d"><span lang="es">Movimiento activo para adultos mayores</span><span lang="en">Active movement for older adults</span></span></a></li>
       <li><a href="#neurohz"><span class="n">04</span><span class="t">Fast Feet · NeuroHz</span><span class="d"><span lang="es">Readiness neuromuscular en 10 segundos</span><span lang="en">Neuromuscular readiness in 10 seconds</span></span></a></li>
       <li><a href="#binaural"><span class="n">05</span><span class="t"><span lang="es">Generador Binaural</span><span lang="en">Binaural Generator</span></span><span class="d"><span lang="es">Audio binaural en el navegador</span><span lang="en">Binaural audio in the browser</span></span></a></li>
     </ol>
   </div>
 
-  <section class="project" id="atlas">
+  <section class="project" id="rep72">
     <div class="wrap">
       <div class="p-head">
         <span class="n">01</span>
         <div>
-          <span class="status"><span lang="es">En uso diario</span><span lang="en">In daily use</span></span>
-          <h2>ATLAS · M60 Gold</h2>
+          <span class="status"><span lang="es">Beta en TestFlight</span><span lang="en">Beta on TestFlight</span></span>
+          <h2>Rep72</h2>
           <p class="tagline">
-            <span lang="es">Un laboratorio de biomecánica que cabe en un gimnasio.</span>
-            <span lang="en">A biomechanics lab that fits in a home gym.</span>
+            <span lang="es">Seis patrones de movimiento, cada uno vigente 72 horas: un propósito que no se rompe.</span>
+            <span lang="en">Six movement patterns, each one valid for 72 hours: a habit that doesn't break.</span>
           </p>
         </div>
       </div>
       <div class="p-body">
         <figure class="shot">
-          <div class="frame"><img src="assets/atlas.jpg" alt="Squat Lab: velocidad de la barra, fuerza de la placa y reparto de carga entre pies en tiempo real" loading="lazy" width="1600" height="900"></div>
+          <div class="frame phones">
+            <img src="assets/rep72-02-hoy.jpg" alt="Rep72: pantalla Hoy con los seis patrones de movimiento" loading="lazy" width="560" height="1217">
+            <img src="assets/rep72-03-plan.jpg" alt="Rep72: el plan de dos minutos" loading="lazy" width="560" height="1217">
+            <img src="assets/rep72-05-guia.jpg" alt="Rep72: guía paso a paso de un ejercicio" loading="lazy" width="560" height="1217">
+          </div>
           <figcaption>
-            <span lang="es">Squat Lab en modo demo, con datos simulados: velocidad de la barra, fuerza de la placa, reparto entre pies y pulso, en la pantalla frente al atleta.</span>
-            <span lang="en">Squat Lab in demo mode with simulated data: bar velocity, plate force, left/right load split and heart rate, on the screen facing the athlete.</span>
+            <span lang="es">Hoy, el plan de dos minutos y la guía de cada ejercicio.</span>
+            <span lang="en">Today, the two-minute plan and each exercise's guide.</span>
           </figcaption>
         </figure>
         <div>
           <ul class="points">
             <li>
-              <span lang="es">Une tres instrumentos en una sola lectura: una placa de fuerza de tres canales con firmware propio, un encoder de velocidad de barra y la banda Polar H10 por Bluetooth.</span>
-              <span lang="en">Fuses three instruments into one reading: a three-channel force plate with custom firmware, a bar-velocity encoder and a Polar H10 strap over Bluetooth.</span>
+              <span lang="es">Una serie basta para «prender» un patrón de movimiento, y queda prendido 72 horas. El objetivo es tener los seis encendidos, no entrenar más.</span>
+              <span lang="en">One set is enough to “light up” a movement pattern, and it stays lit for 72 hours. The goal is to keep all six on, not to train more.</span>
+            </li>
+            <li>
+              <span lang="es">Funciona donde estés: con peso propio, con mancuernas o en un parque público, con un catálogo de parques, estaciones y aparatos que funciona sin Internet.</span>
+              <span lang="en">Works wherever you are: bodyweight, dumbbells or a public park, with a catalog of parks, stations and equipment that works offline.</span>
+            </li>
+            <li>
+              <span lang="es">App de iPhone y Apple Watch con complicación. Los datos personales viven solo en el teléfono, sin cuentas ni contraseñas.</span>
+              <span lang="en">iPhone and Apple Watch app with a complication. Personal data stays on the phone, with no accounts or passwords.</span>
+            </li>
+            <li>
+              <span lang="es">Administrador web del catálogo, con un escáner de fotos de aparatos que usa IA.</span>
+              <span lang="en">A web admin for the catalog, with an AI scanner for equipment photos.</span>
+            </li>
+          </ul>
+          <div class="stack"><span>SwiftUI</span><span>SwiftData</span><span>watchOS</span><span>Firestore</span><span>Gemini</span></div>
+          <div class="links">
+            <a href="https://rep72.com/" target="_blank" rel="noopener"><span lang="es">Visitar rep72.com</span><span lang="en">Visit rep72.com</span> ↗</a>
+            <a href="https://rep72.com/app" target="_blank" rel="noopener"><span lang="es">Probar la app web</span><span lang="en">Try the web app</span> ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="atlas">
+    <div class="wrap">
+      <div class="p-head">
+        <span class="n">02</span>
+        <div>
+          <span class="status"><span lang="es">En uso diario</span><span lang="en">In daily use</span></span>
+          <h2>ATLAS + Aria</h2>
+          <p class="tagline">
+            <span lang="es">Un laboratorio de biomecánica que cabe en un gimnasio, con un coach de voz que lo opera.</span>
+            <span lang="en">A biomechanics lab that fits in a home gym, run by a voice coach.</span>
+          </p>
+        </div>
+      </div>
+      <div class="p-body">
+        <div>
+          <figure class="shot">
+            <div class="frame"><img src="assets/atlas.jpg" alt="Squat Lab: velocidad de la barra, fuerza de la placa y reparto de carga entre pies en tiempo real" loading="lazy" width="1600" height="900"></div>
+            <figcaption>
+              <span lang="es">Squat Lab en modo demo, con datos simulados: velocidad de la barra, fuerza de la placa, reparto entre pies y pulso, en la pantalla frente al atleta.</span>
+              <span lang="en">Squat Lab in demo mode with simulated data: bar velocity, plate force, left/right load split and heart rate, on the screen facing the athlete.</span>
+            </figcaption>
+          </figure>
+          <div class="flow flow-row">
+            <ol>
+              <li><b><span lang="es">Ve quién llega</span><span lang="en">Sees who arrives</span></b><small><span lang="es">Reconocimiento facial con la cámara.</span><span lang="en">Face recognition from the camera.</span></small></li>
+              <li><b><span lang="es">Autoriza</span><span lang="en">Authorizes</span></b><small><span lang="es">Sin alguien reconocido, no escucha ni actúa.</span><span lang="en">No recognized person, no listening or actions.</span></small></li>
+              <li><b><span lang="es">Conversa</span><span lang="en">Talks</span></b><small><span lang="es">Audio nativo de Gemini, con memoria.</span><span lang="en">Native Gemini audio, with memory.</span></small></li>
+              <li><b><span lang="es">Escribe en ATLAS</span><span lang="en">Writes to ATLAS</span></b><small><span lang="es">Anota series y confirma lo que registró.</span><span lang="en">Logs sets and confirms what it recorded.</span></small></li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <ul class="points">
+            <li>
+              <span lang="es"><strong>ATLAS</strong> une tres instrumentos en una sola lectura: una placa de fuerza de tres canales con firmware propio, un encoder de velocidad de barra y la banda Polar H10 por Bluetooth.</span>
+              <span lang="en"><strong>ATLAS</strong> fuses three instruments into one reading: a three-channel force plate with custom firmware, a bar-velocity encoder and a Polar H10 strap over Bluetooth.</span>
             </li>
             <li>
               <span lang="es">Laboratorios en pantalla para sentadilla, saltos, isométricos y core. Cada repetición se guarda con la señal cruda a su alrededor, para poder recalcular cuando cambia un método.</span>
@@ -187,51 +261,12 @@
               <span lang="es">Velocidad, pérdida de velocidad, potencia, fuerza pico y asimetrías en tiempo real; plan de entrenamiento, historial y exportación de sesiones a Strava.</span>
               <span lang="en">Real-time velocity, velocity loss, power, peak force and asymmetries; training plan, history and session export to Strava.</span>
             </li>
-          </ul>
-          <div class="stack"><span>Python</span><span>FastAPI</span><span>WebSocket</span><span>MQTT</span><span>InfluxDB</span><span>PocketBase</span><span>ESP32</span><span>Docker</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="project" id="aria">
-    <div class="wrap">
-      <div class="p-head">
-        <span class="n">02</span>
-        <div>
-          <span class="status"><span lang="es">En uso</span><span lang="en">In use</span></span>
-          <h2>Aria</h2>
-          <p class="tagline">
-            <span lang="es">Un coach de voz que reconoce a quien entrena y conoce su plan.</span>
-            <span lang="en">A voice coach that recognizes who's training and knows their plan.</span>
-          </p>
-        </div>
-      </div>
-      <div class="p-body">
-        <div class="flow">
-          <ol>
-            <li><b><span lang="es">Ve quién llega</span><span lang="en">Sees who arrives</span></b><small><span lang="es">Detección de movimiento y reconocimiento facial con la cámara.</span><span lang="en">Motion detection and face recognition from the camera.</span></small></li>
-            <li><b><span lang="es">Autoriza con la cámara</span><span lang="en">The camera authorizes</span></b><small><span lang="es">Sin alguien reconocido enfrente, no escucha ni ejecuta nada.</span><span lang="en">With no recognized person in view, it doesn't listen or act.</span></small></li>
-            <li><b><span lang="es">Conversa</span><span lang="en">Talks</span></b><small><span lang="es">Audio nativo de Gemini, con cancelación de eco y memoria de lo hablado.</span><span lang="en">Native Gemini audio, with echo cancellation and conversation memory.</span></small></li>
-            <li><b><span lang="es">Escribe en ATLAS</span><span lang="en">Writes to ATLAS</span></b><small><span lang="es">Anota series, ajusta la sesión del día y confirma lo que registró.</span><span lang="en">Logs sets, adjusts today's session and confirms what it recorded.</span></small></li>
-          </ol>
-        </div>
-        <div>
-          <ul class="points">
             <li>
-              <span lang="es">Vive en un Mac mini junto al área de entrenamiento: saluda, conversa y recuerda sin que nadie toque una pantalla.</span>
-              <span lang="en">Runs on a Mac mini next to the training area: it greets, talks and remembers without anyone touching a screen.</span>
-            </li>
-            <li>
-              <span lang="es">ATLAS es el dueño de los números; Aria solo escribe lo que la persona dijo y lo lee de vuelta para confirmarlo.</span>
-              <span lang="en">ATLAS owns the numbers; Aria only writes what the person said and reads it back to confirm.</span>
-            </li>
-            <li>
-              <span lang="es">Cubierto por catorce suites de pruebas que corren sin cámara, micrófono ni red.</span>
-              <span lang="en">Covered by fourteen test suites that run without camera, microphone or network.</span>
+              <span lang="es"><strong>Aria</strong> es el coach de voz: vive en un Mac mini junto al área de entrenamiento, reconoce a quien llega, conversa y anota en ATLAS sin que nadie toque una pantalla. ATLAS es el dueño de los números; Aria solo escribe lo que la persona dijo y lo lee de vuelta.</span>
+              <span lang="en"><strong>Aria</strong> is the voice coach: it runs on a Mac mini next to the training area, recognizes who arrives, talks and logs to ATLAS without anyone touching a screen. ATLAS owns the numbers; Aria only writes what the person said and reads it back.</span>
             </li>
           </ul>
-          <div class="stack"><span>Python</span><span>Computer vision</span><span>Gemini Live</span><span>SQLite</span><span>macOS</span></div>
+          <div class="stack"><span>Python</span><span>FastAPI</span><span>WebSocket</span><span>MQTT</span><span>InfluxDB</span><span>PocketBase</span><span>ESP32</span><span>Computer vision</span><span>Gemini Live</span></div>
         </div>
       </div>
     </div>
@@ -365,8 +400,8 @@
     <div class="wrap">
       <h2><span lang="es">Laboratorio</span><span lang="en">Lab</span></h2>
       <p class="intro">
-        <span lang="es">Herramientas más pequeñas, todas funcionando en el navegador. Algunas nacieron como prototipos de los proyectos de arriba.</span>
-        <span lang="en">Smaller tools, all running in the browser. Some started as prototypes for the projects above.</span>
+        <span lang="es">Herramientas y juegos más pequeños; casi todos funcionan en el navegador. Algunos nacieron como prototipos de los proyectos de arriba.</span>
+        <span lang="en">Smaller tools and games; almost all run in the browser. Some started as prototypes for the projects above.</span>
       </p>
       <div class="groups">
         <div class="group">
@@ -392,6 +427,8 @@
         </div>
         <div class="group">
           <h3><span lang="es">Juegos</span><span lang="en">Games</span></h3>
+          <a href="https://petanquear.com/" target="_blank" rel="noopener"><span class="lt">Petanca AR</span><span class="ld"><span lang="es">Petanca en realidad aumentada para iPhone: lanzas balanceando el brazo</span><span lang="en">Augmented-reality pétanque for iPhone: throw by swinging your arm</span></span></a>
+          <div class="item"><span class="lt"><span lang="es">Tabla de equilibrio</span><span lang="en">Balance board</span></span><span class="ld"><span lang="es">Un sensor IMU sobre la tabla controla un nivel 2D y un hoverboard 3D · app de macOS</span><span lang="en">An IMU sensor on the board drives a 2D level and a 3D hoverboard · macOS app</span></span></div>
           <a href="apps/oware/index.html"><span class="lt">Oware</span><span class="ld"><span lang="es">Juego de mesa africano</span><span lang="en">African board game</span></span></a>
           <a href="apps/games/zyllia.html"><span class="lt">Zyllia</span><span class="ld"><span lang="es">Aventura de texto</span><span lang="en">Text adventure</span></span></a>
         </div>
