@@ -101,7 +101,7 @@
   .lab { padding: 112px 0; border-top: 1px solid var(--line); scroll-margin-top: 40px; }
   .lab h2 { margin-bottom: 12px; }
   .lab .intro { color: var(--muted); max-width: 36em; margin: 0 0 48px; }
-  .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 56px; }
   .group h3 { font: 500 12px/1 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 8px; }
   .group a { display: block; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
   .group a:hover .lt { color: var(--accent); }
@@ -156,9 +156,10 @@
     <ol class="index" id="proyectos">
       <li><a href="#rep72"><span class="n">01</span><span class="t">Rep72</span><span class="d"><span lang="es">El hábito de moverse cada 72 horas</span><span lang="en">The habit of moving every 72 hours</span></span></a></li>
       <li><a href="#atlas"><span class="n">02</span><span class="t">ATLAS + Aria</span><span class="d"><span lang="es">Laboratorio con sensores y coach de voz</span><span lang="en">Sensor lab with a voice coach</span></span></a></li>
-      <li><a href="#miplan"><span class="n">03</span><span class="t">MiPlan Pro</span><span class="d"><span lang="es">Movimiento activo para adultos mayores</span><span lang="en">Active movement for older adults</span></span></a></li>
-      <li><a href="#neurohz"><span class="n">04</span><span class="t">Fast Feet · NeuroHz</span><span class="d"><span lang="es">Readiness neuromuscular en 10 segundos</span><span lang="en">Neuromuscular readiness in 10 seconds</span></span></a></li>
-      <li><a href="#binaural"><span class="n">05</span><span class="t"><span lang="es">Generador Binaural</span><span lang="en">Binaural Generator</span></span><span class="d"><span lang="es">Audio binaural en el navegador</span><span lang="en">Binaural audio in the browser</span></span></a></li>
+      <li><a href="#imu"><span class="n">03</span><span class="t">Wearable IMU</span><span class="d"><span lang="es">Sensor vestible de 200 Hz, validado contra encoder</span><span lang="en">200 Hz wearable sensor, validated against an encoder</span></span></a></li>
+      <li><a href="#miplan"><span class="n">04</span><span class="t">MiPlan Pro</span><span class="d"><span lang="es">Movimiento activo para adultos mayores</span><span lang="en">Active movement for older adults</span></span></a></li>
+      <li><a href="#neurohz"><span class="n">05</span><span class="t">Fast Feet · NeuroHz</span><span class="d"><span lang="es">Readiness neuromuscular en 10 segundos</span><span lang="en">Neuromuscular readiness in 10 seconds</span></span></a></li>
+      <li><a href="#binaural"><span class="n">06</span><span class="t"><span lang="es">Generador Binaural</span><span lang="en">Binaural Generator</span></span><span class="d"><span lang="es">Audio binaural en el navegador</span><span lang="en">Binaural audio in the browser</span></span></a></li>
     </ol>
   </div>
 
@@ -272,10 +273,52 @@
     </div>
   </section>
 
-  <section class="project" id="miplan">
+  <section class="project" id="imu">
     <div class="wrap">
       <div class="p-head">
         <span class="n">03</span>
+        <div>
+          <span class="status"><span lang="es">Prototipo en pruebas</span><span lang="en">Prototype in testing</span></span>
+          <h2>Wearable IMU</h2>
+          <p class="tagline">
+            <span lang="es">Un solo sensor que cambia de función según dónde lo montes: en la barra, en el sacro o en un segmento del cuerpo.</span>
+            <span lang="en">A single sensor whose job changes with where you mount it: on the bar, on the sacrum or on a body segment.</span>
+          </p>
+        </div>
+      </div>
+      <div class="p-body">
+        <figure class="shot">
+          <div class="frame"><img src="assets/imu-vs-encoder.jpg" alt="Velocidad y altura de la barra: IMU contra el encoder de ATLAS en peso muerto rumano" loading="lazy" width="1320" height="660"></div>
+          <figcaption>
+            <span lang="es">El IMU en la barra (azul) contra el encoder de ATLAS (negro) en peso muerto rumano: velocidad arriba, altura de la barra abajo.</span>
+            <span lang="en">The bar-mounted IMU (blue) against the ATLAS encoder (black) in a Romanian deadlift: velocity on top, bar height below.</span>
+          </figcaption>
+        </figure>
+        <div>
+          <ul class="points">
+            <li>
+              <span lang="es">Mide velocidad de barra, tasa de desarrollo de fuerza, saltos y movilidad con un ESP32-C6 y un BNO08x a 200 Hz, cada muestra con su hora, por Bluetooth.</span>
+              <span lang="en">Measures bar velocity, rate of force development, jumps and mobility with an ESP32-C6 and a BNO08x at 200 Hz, every sample time-stamped, over Bluetooth.</span>
+            </li>
+            <li>
+              <span lang="es">Validado contra el encoder de ATLAS: en 38 repeticiones, la velocidad pico coincide con r = 0.98 y una diferencia típica de 2.6 cm/s.</span>
+              <span lang="en">Validated against the ATLAS encoder: across 38 reps, peak velocity agrees with r = 0.98 and a typical difference of 2.6 cm/s.</span>
+            </li>
+            <li>
+              <span lang="es">Case paramétrico diseñado en código e impreso en 3D; apps de macOS (gráficas, CSV y calibración guiada) y de iPhone (registro de sesiones). También controla el juego de la tabla de equilibrio del laboratorio.</span>
+              <span lang="en">A parametric case designed in code and 3D-printed; macOS (charts, CSV, guided calibration) and iPhone (session logging) apps. It also drives the balance-board game in the lab.</span>
+            </li>
+          </ul>
+          <div class="stack"><span>ESP32-C6</span><span>BNO08x</span><span>BLE</span><span>Swift</span><span>CadQuery</span><span>NumPy</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project" id="miplan">
+    <div class="wrap">
+      <div class="p-head">
+        <span class="n">04</span>
         <div>
           <span class="status"><span lang="es">En producción</span><span lang="en">In production</span></span>
           <h2>MiPlan Pro</h2>
@@ -315,7 +358,7 @@
   <section class="project" id="neurohz">
     <div class="wrap">
       <div class="p-head">
-        <span class="n">04</span>
+        <span class="n">05</span>
         <div>
           <span class="status">Beta</span>
           <h2>Fast Feet · NeuroHz</h2>
@@ -355,7 +398,7 @@
   <section class="project" id="binaural">
     <div class="wrap">
       <div class="p-head">
-        <span class="n">05</span>
+        <span class="n">06</span>
         <div>
           <span class="status"><span lang="es">Demo pública</span><span lang="en">Public demo</span></span>
           <h2><span lang="es">Generador Binaural</span><span lang="en">Binaural Generator</span></h2>
@@ -412,6 +455,7 @@
           <a href="apps/mqtt/analizador.html"><span class="lt"><span lang="es">Perfil carga-velocidad</span><span lang="en">Load-velocity profile</span></span><span class="ld"><span lang="es">Relación entre la carga y la velocidad de la barra</span><span lang="en">How bar velocity changes with load</span></span></a>
           <a href="apps/mqtt/simulador.html"><span class="lt"><span lang="es">Simulador de sensor</span><span lang="en">Sensor simulator</span></span><span class="ld"><span lang="es">Publica datos de prueba por MQTT</span><span lang="en">Publishes test data over MQTT</span></span></a>
           <a href="apps/vbt/index.html"><span class="lt"><span lang="es">Análisis de movimiento</span><span lang="en">Movement analysis</span></span><span class="ld"><span lang="es">Métricas completas de un movimiento</span><span lang="en">Full metrics for a movement</span></span></a>
+          <div class="item"><span class="lt">SpeedGate</span><span class="ld"><span lang="es">Cronometraje de carreras con ESP32 en malla, GPS y LiDAR · hardware</span><span lang="en">Race timing with meshed ESP32 gates, GPS and LiDAR · hardware</span></span></div>
           <a href="apps/health/warmapp.html"><span class="lt">Calientapp</span><span class="ld"><span lang="es">Rutinas de calentamiento guiadas</span><span lang="en">Guided warm-up routines</span></span></a>
         </div>
         <div class="group">
@@ -426,9 +470,18 @@
           <a href="apps/visor3d/index.html"><span class="lt"><span lang="es">Visor de dibujos 3D</span><span lang="en">3D drawing viewer</span></span><span class="ld"><span lang="es">Dibujos en 3D en el navegador</span><span lang="en">3D drawings in the browser</span></span></a>
         </div>
         <div class="group">
-          <h3><span lang="es">Juegos</span><span lang="en">Games</span></h3>
+          <h3><span lang="es">En línea</span><span lang="en">Online</span></h3>
+          <a href="https://exnacks.com/" target="_blank" rel="noopener"><span class="lt">EXNACKS</span><span class="ld"><span lang="es">Micro-dosis de movimiento de 60 segundos</span><span lang="en">60-second movement micro-doses</span></span></a>
+          <a href="https://itsthebee.com/" target="_blank" rel="noopener"><span class="lt">ItsTheBee</span><span class="ld"><span lang="es">Un compañero de rendimiento autónomo</span><span lang="en">An autonomous performance partner</span></span></a>
+          <a href="https://first5k.run/" target="_blank" rel="noopener"><span class="lt">First 5K</span><span class="ld"><span lang="es">App de caminata</span><span lang="en">Walking app</span></span></a>
+          <a href="https://cheky.app/" target="_blank" rel="noopener"><span class="lt">Cheky</span><span class="ld"><span lang="es">Las cantinas tradicionales de Monterrey, para explorarlas y guardar el recuerdo</span><span lang="en">Monterrey's traditional cantinas, to explore and remember</span></span></a>
+        </div>
+        <div class="group">
+          <h3><span lang="es">Juegos y AR</span><span lang="en">Games and AR</span></h3>
           <a href="https://petanquear.com/" target="_blank" rel="noopener"><span class="lt">Petanca AR</span><span class="ld"><span lang="es">Petanca en realidad aumentada para iPhone: lanzas balanceando el brazo</span><span lang="en">Augmented-reality pétanque for iPhone: throw by swinging your arm</span></span></a>
           <div class="item"><span class="lt"><span lang="es">Tabla de equilibrio</span><span lang="en">Balance board</span></span><span class="ld"><span lang="es">Un sensor IMU sobre la tabla controla un nivel 2D y un hoverboard 3D · app de macOS</span><span lang="en">An IMU sensor on the board drives a 2D level and a 3D hoverboard · macOS app</span></span></div>
+          <div class="item"><span class="lt">ARController</span><span class="ld"><span lang="es">Prototipo de RPG para iPhone en el que tu cuerpo es el control</span><span lang="en">An iPhone RPG prototype where your body is the controller</span></span></div>
+          <div class="item"><span class="lt">MobilityAR</span><span class="ld"><span lang="es">Ejercicios de movilidad guiados en realidad aumentada</span><span lang="en">Guided mobility exercises in augmented reality</span></span></div>
           <a href="apps/oware/index.html"><span class="lt">Oware</span><span class="ld"><span lang="es">Juego de mesa africano</span><span lang="en">African board game</span></span></a>
           <a href="apps/games/zyllia.html"><span class="lt">Zyllia</span><span class="ld"><span lang="es">Aventura de texto</span><span lang="en">Text adventure</span></span></a>
         </div>
